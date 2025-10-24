@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Todo20003556.Views.TodoListPage"
+             xmlns:models="clr-namespace:Todo20003556.Models"
+             Title="TodoListPage">
+    <Grid RowDefinitions="*,auto">
+        <CollectionView
+            VerticalOptions="Fill"
+            ItemsSource="{Binding Items}"
+            SelectionMode="Single"
+            SelectionChanged="CollectionView_SelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TodoItem">
+                    <Grid ColumnDefinitions="*, *, Auto" Padding="20">
+                        <Label Text="{Binding Name}"
+                               VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding Notes}"
+                                VerticalTextAlignment="Center"
+                               Grid.Column="1"/>
+                        <Label Text="✔️"
+                               Grid.Column="2"
+                               VerticalTextAlignment="Center"
+                               IsVisible="{Binding Done}"/>
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Grid.Row="1" Text="Add New Item" Clicked="Button_Clicked" Margin="20"/>
+    </Grid>
+
+</ContentPage>
